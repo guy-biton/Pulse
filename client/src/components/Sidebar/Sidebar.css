@@ -1,0 +1,119 @@
+/* Sidebar Styles */
+.sidebar {
+  width: 260px;
+  background-color: var(--color-secondary);
+  border-right: 1px solid var(--color-border-primary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.sidebar__logo-container {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.sidebar__logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.sidebar__logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: 1px;
+}
+
+.sidebar__nav {
+  flex: 1;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.sidebar__nav-item:hover {
+  background-color: var(--color-card-hover);
+  color: var(--color-text-primary);
+  transform: translateX(4px);
+}
+
+.sidebar__nav-item.active {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--color-accent-blue);
+  box-shadow: inset 3px 0 0 0 var(--color-accent-blue);
+}
+
+.sidebar__footer {
+  padding: 16px;
+  margin-top: auto;
+}
+
+.sidebar__status {
+  background-color: var(--color-card);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-primary);
+}
+
+.sidebar__status h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.sidebar__status-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.sidebar__status-bar span:last-child {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.sidebar__progress {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sidebar__progress-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-accent-emerald);
+}
