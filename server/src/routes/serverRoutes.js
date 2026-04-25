@@ -1,4 +1,3 @@
-// Server routes — /api/servers
 const express = require('express');
 const router = express.Router();
 const ServerController = require('../controllers/serverController');

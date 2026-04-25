@@ -1,8 +1,6 @@
-// Metric timeseries query operations
 const pool = require('../config/db');
 
 const MetricModel = {
-  // Timeseries query with date filtering
   async getByServerId(serverId, hours = 24) {
     const [rows] = await pool.query(
       `SELECT id, server_id, cpu_percent, ram_percent, hourly_cost, recorded_at
@@ -14,7 +12,6 @@ const MetricModel = {
     return rows;
   },
 
-  // Most recent metric snapshot for a server
   async getLatestByServerId(serverId) {
     const [rows] = await pool.query(
       `SELECT * FROM metrics
@@ -25,7 +22,6 @@ const MetricModel = {
     return rows[0] || null;
   },
 
-  // Fleet-wide aggregated metrics
   async getAggregated(hours = 24) {
     const [rows] = await pool.query(
       `SELECT
@@ -43,7 +39,6 @@ const MetricModel = {
     return rows[0];
   },
 
-  // Fleet-wide timeseries (averaged across all servers)
   async getFleetTimeseries(hours = 24) {
     const [rows] = await pool.query(
       `SELECT
@@ -60,11 +55,10 @@ const MetricModel = {
     return rows;
   },
 
-  // Batch insert for mock data ingestion
   async bulkInsert(metrics) {
     if (!metrics.length) return { affectedRows: 0 };
     const values = metrics.map(m => [
-      m.server_id, m.cpu_percent, m.ram_percent, m.hourly_cost, m.recorded_at
+      m.server_id, m.cpu_percent, m.ram_percent, m.hourly_cost, m.recorded_at,
     ]);
     const [result] = await pool.query(
       'INSERT INTO metrics (server_id, cpu_percent, ram_percent, hourly_cost, recorded_at) VALUES ?',
@@ -73,7 +67,6 @@ const MetricModel = {
     return result;
   },
 
-  // Per-server aggregated stats for optimizer
   async getServerAggregates(hours = 24) {
     const [rows] = await pool.query(
       `SELECT
@@ -91,7 +84,7 @@ const MetricModel = {
       [hours]
     );
     return rows;
-  }
+  },
 };
 
 module.exports = MetricModel;

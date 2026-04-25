@@ -1,6 +1,5 @@
 import axios from 'axios';
 
-// In Vite, environment variables are exposed via import.meta.env
 const API_URL = import.meta.env?.VITE_API_URL || '/api';
 
 const api = axios.create({

@@ -1,4 +1,3 @@
-// Optimizer routes — /api/optimizer
 const express = require('express');
 const router = express.Router();
 const OptimizerController = require('../controllers/optimizerController');

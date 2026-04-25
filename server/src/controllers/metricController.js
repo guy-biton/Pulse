@@ -1,8 +1,6 @@
-// Handle metric-related endpoints
 const MetricService = require('../services/metricService');
 
 const MetricController = {
-  // GET /api/metrics/:serverId
   async getByServer(req, res, next) {
     try {
       const hours = parseInt(req.query.hours) || 24;
@@ -14,7 +12,6 @@ const MetricController = {
     }
   },
 
-  // GET /api/metrics/fleet/summary
   async getFleetSummary(req, res, next) {
     try {
       const hours = parseInt(req.query.hours) || 24;
@@ -25,7 +22,6 @@ const MetricController = {
     }
   },
 
-  // GET /api/metrics/fleet/servers
   async getAllLatest(req, res, next) {
     try {
       const data = await MetricService.getAllLatestMetrics();
@@ -33,7 +29,7 @@ const MetricController = {
     } catch (err) {
       next(err);
     }
-  }
+  },
 };
 
 module.exports = MetricController;

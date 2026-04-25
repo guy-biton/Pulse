@@ -1,8 +1,6 @@
-// Handle server-related endpoints
 const ServerModel = require('../models/serverModel');
 
 const ServerController = {
-  // GET /api/servers
   async getAll(req, res, next) {
     try {
       const servers = await ServerModel.getAll();
@@ -12,7 +10,6 @@ const ServerController = {
     }
   },
 
-  // GET /api/servers/:id
   async getById(req, res, next) {
     try {
       const server = await ServerModel.getById(req.params.id);
@@ -24,7 +21,7 @@ const ServerController = {
     } catch (err) {
       next(err);
     }
-  }
+  },
 };
 
 module.exports = ServerController;

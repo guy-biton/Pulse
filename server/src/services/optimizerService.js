@@ -1,8 +1,6 @@
-// Cost-optimizer algorithm — identifies underutilized resources
 const MetricModel = require('../models/metricModel');
 const ServerModel = require('../models/serverModel');
 
-// Downscale mapping for instance types
 const DOWNSCALE_MAP = {
   'm5.2xlarge': 'm5.xlarge',
   'm5.xlarge':  'm5.large',
@@ -16,7 +14,7 @@ const DOWNSCALE_MAP = {
   't3.micro':   't3.micro'
 };
 
-// Base costs per instance type (hourly)
+// Hourly USD prices used to project savings.
 const INSTANCE_COSTS = {
   't3.micro': 0.0104, 't3.small': 0.0208, 't3.medium': 0.0416,
   'm5.large': 0.096, 'm5.xlarge': 0.192, 'm5.2xlarge': 0.384,
@@ -25,7 +23,6 @@ const INSTANCE_COSTS = {
 };
 
 const OptimizerService = {
-  // Run cost optimization analysis
   async getRecommendations() {
     const serverAggs = await MetricModel.getServerAggregates(24);
     const servers = await ServerModel.getAll();
@@ -45,7 +42,6 @@ const OptimizerService = {
       const avgCost = parseFloat(agg.avg_cost);
       let classification, action;
 
-      // Classification rules
       if (avgCpu < 5) {
         classification = 'IDLE';
         action = 'TERMINATE';
@@ -56,10 +52,9 @@ const OptimizerService = {
         classification = 'OVERSIZED';
         action = 'RESIZE';
       } else {
-        continue; // OPTIMAL — no recommendation
+        continue; // OPTIMAL
       }
 
-      // Calculate projected monthly savings
       const currentMonthlyCost = avgCost * 24 * 30;
       let projectedSavings;
 
@@ -73,7 +68,6 @@ const OptimizerService = {
 
       counts[action] += 1;
 
-      // Field names match what the client CostOptimizer component expects.
       recommendations.push({
         serverId: server.id,
         serverName: server.name,
@@ -90,7 +84,6 @@ const OptimizerService = {
       });
     }
 
-    // Sort by highest savings first
     recommendations.sort((a, b) => b.projectedMonthlySavings - a.projectedMonthlySavings);
 
     const totalMonthlySavings = recommendations.reduce(
@@ -104,7 +97,6 @@ const OptimizerService = {
     };
   },
 
-  // Apply a recommendation (mock action)
   async applyRecommendation(serverId, action) {
     const server = await ServerModel.getById(serverId);
     if (!server) throw new Error(`Server ${serverId} not found`);
